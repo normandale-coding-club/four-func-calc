@@ -21,6 +21,7 @@ Stretch goals:
 
 Done when: `python -m unittest tests.test_tokenizer` passes.
 """
+import re
 
 OPERATORS = {"+", "-", "*", "/"}
 
@@ -29,5 +30,31 @@ Token = float | str
 
 def tokenize(expression: str) -> list[Token]:
     """Split an expression string into numbers and operators."""
-    # TODO: implement
-    raise NotImplementedError
+    expression_list: list[Token] = []
+    expression = "".join(expression.split())
+    i = 0
+    item = ""
+    if isOperator(expression[0]):
+        raise ValueError("Cannot begin with an operator.")
+    if isOperator(expression[len(expression)-1]):
+        raise ValueError("Cannot end with an operator.")
+    while i < len(expression):
+        current_char = expression[i]
+        if (re.search(r"[^\d\/\*\+\-\.]", current_char) != None):
+            raise ValueError
+        if (isOperator(current_char)):
+            if isOperator(expression[i-1]):
+                # Would be better if it had a concept of negative numbers.
+                raise ValueError("Cannot perform combined operation " + expression[i-1] + " and " + current_char)
+            if item != "":
+                expression_list.append(item)
+            expression_list.append(current_char)
+            item = ""
+        else:
+            item += current_char
+        i += 1
+    expression_list.append(current_char)
+    return expression_list
+
+def isOperator(character: str) -> bool:
+    return re.search(r"[\/\*\+\-]", character) != None
