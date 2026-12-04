@@ -44,17 +44,36 @@ class CalculatorApp:
             row=0, column=0, columnspan=4, sticky="ew"
         )
 
-        # TODO: create the buttons and lay them out in a grid.
+        ## @brief Create and arrange the calculator buttons.
+        # @details Maps number, decimal, operator, and clear labels to grid
+        # positions. Each button invokes the appropriate display method.
+        buttons = [
+            ("7", 1, 0), ("8", 1, 1), ("9", 1, 2), ("+", 1, 3),
+            ("4", 2, 0), ("5", 2, 1), ("6", 2, 2), ("-", 2, 3),
+            ("1", 3, 0), ("2", 3, 1), ("3", 3, 2), ("*", 3, 3),
+            ("C", 4, 0), ("0", 4, 1), (".", 4, 2), ("/", 4, 3),
+        ]
+        for label, row, column in buttons:
+            command = self.clear if label == "C" else lambda char=label: self.press(char)
+            tk.Button(root, text=label, command=command).grid(
+                row=row, column=column, sticky="nsew"
+            )
 
+        tk.Button(root, text="=", command=self.equals).grid(
+            row=5, column=0, columnspan=4, sticky="nsew"
+        )
+
+    ## @brief Append a character to the calculator display.
+    # @param char Number or operator clicked by the user.
+    # @return None
     def press(self, char: str) -> None:
-        """Called when a number or operator button is clicked."""
-        # TODO: add char to the end of the display
-        raise NotImplementedError
+        self.display.set(self.display.get() + char)
 
+    ## @brief Clear the calculator display.
+    # @return None
     def clear(self) -> None:
         """Called when C is clicked."""
-        # TODO: empty the display
-        raise NotImplementedError
+        self.display.set("")
 
     def equals(self) -> None:
         """Called when = is clicked."""
