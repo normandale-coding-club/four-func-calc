@@ -43,7 +43,44 @@ from calculator.tokenizer import OPERATORS
 
 def is_valid_partial(text: str) -> bool:
     """Return True if text could be the beginning of a valid expression."""
-    # TODO: implement
+    
+    # Keep track of the last character
+    last_char =  ""
+    has_decimal = False
+
+    for char in text:
+        # Skip any spaces
+        if char == " ":
+            continue
+        
+        # Numbers are allowed
+        elif char in "0123456789":
+          pass
+
+        # Make sure there's only one decimal
+        elif char == ".":
+            if has_decimal:
+                return False
+
+            has_decimal =  True
+
+        elif char in OPERATORS:
+            # Can't start with an operator or have two in a row
+            if last_char == "" or last_char in OPERATORS:
+                return False
+            
+            # Reset decimal for the next number
+            has_decimal = False
+        
+        # Reset decimal for the next number
+        else:
+            return False
+        
+        # Reset decimal for the next number
+        last_char = char
+        
+    return True
+
+# TODO: implement
     # This starts out returning True (allow everything) so the GUI keeps
     # working while you build it. Your tests will fail until you're done.
-    return True
